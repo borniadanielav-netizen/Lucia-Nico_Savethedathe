@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf6ef">
+  <title>Lucía & Nico | Nuestra boda</title>
+  <meta name="description" content="Nos casamos. Acompañanos a celebrar este día tan especial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #faf6ef;
+      --cream: #e8d9c6;
+      --pink: #dda7a8;
+      --berry: #b96f7b;
+      --wine: #79272d;
+      --green: #304a36;
+      --ink: #45362f;
+      --muted: #82736a;
+      --line: rgba(121,39,45,.18);
+      --serif: "Playfair Display", Georgia, serif;
+      --script: "Parisienne", cursive;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--sans);
+      font-weight: 300;
+      letter-spacing: .02em;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .stripe-bg {
+      background-color: var(--ivory);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(232,217,198,.42) 0,
+        rgba(232,217,198,.42) 34px,
+        rgba(250,246,239,.88) 34px,
+        rgba(250,246,239,.88) 78px
+      );
+    }
+
+    .music-toggle {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      right: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(121,39,45,.22);
+      background: rgba(250,246,239,.92);
+      color: var(--wine);
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(60,35,25,.10);
+      font-size: 18px;
+    }
+
+    .music-toggle:focus-visible,
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--berry);
+      outline-offset: 4px;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 72px 22px 54px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero:before, .hero:after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(121,39,45,.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero:before { top: -145px; left: -110px; }
+    .hero:after { bottom: -150px; right: -100px; }
+
+    .hero-inner {
+      width: min(100%, 620px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .couple-frame {
+      width: min(78vw, 340px);
+      aspect-ratio: 2 / 3;
+      height: auto;
+      margin: 0 auto 25px;
+      padding: 0;
+      background: rgba(250,246,239,.88);
+      border: 1px solid rgba(121,39,45,.24);
+      box-shadow: 0 14px 38px rgba(70,42,32,.16);
+      transform: rotate(-.6deg);
+      overflow: hidden;
+    }
+
+    .couple-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .couple-caption {
+      margin: 0 0 12px;
+      color: var(--green);
+      font: italic 14px var(--serif);
+      letter-spacing: .08em;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin: 0 0 26px;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(4rem, 13vw, 7.5rem)/.92 var(--script);
+      color: var(--wine);
+      letter-spacing: .005em;
+    }
+
+    .ampersand {
+      font: italic 400 27px var(--serif);
+      color: var(--green);
+      margin: 8px 0;
+    }
+
+    .hero-subtitle {
+      margin: 24px 0 30px;
+      font: italic 15px var(--serif);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-decoration: none;
+      color: var(--wine);
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue span:last-child {
+      font-size: 23px;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      50% { transform: translateY(6px); }
+    }
+
+    section { padding: 92px 22px; }
+
+    .section-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .kicker {
+      margin: 0 0 15px;
+      color: var(--berry);
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      color: var(--wine);
+      font: 400 clamp(2.2rem, 7vw, 3.8rem)/1.12 var(--serif);
+    }
+
+    .intro-copy {
+      max-width: 530px;
+      margin: 0 auto;
+      font: 400 18px/1.9 var(--serif);
+      color: #65554b;
+    }
+
+    .ornament {
+      color: var(--berry);
+      font: 24px var(--serif);
+      margin: 25px 0;
+    }
+
+    .countdown-section {
+      background: var(--green);
+      color: var(--ivory);
+    }
+
+    .countdown-section .kicker { color: #e7c5bf; }
+    .countdown-section h2 { color: var(--ivory); }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 580px;
+      margin: 35px auto 0;
+    }
+
+    .time-box {
+      border-top: 1px solid rgba(250,246,239,.35);
+      border-bottom: 1px solid rgba(250,246,239,.35);
+      padding: 20px 5px;
+    }
+
+    .time-box strong {
+      display: block;
+      font: 400 clamp(2rem, 7vw, 3.2rem) var(--serif);
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 7px;
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #e8d9c6;
+    }
+
+    .details { background: #f2e8dc; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .detail-card {
+      padding: 30px 20px;
+      border: 1px solid var(--line);
+      background: rgba(250,246,239,.58);
+    }
+
+    .detail-icon {
+      color: var(--berry);
+      font-size: 25px;
+    }
+
+    .detail-card h3 {
+      margin: 13px 0 9px;
+      color: var(--green);
+      font: 400 25px var(--serif);
+    }
+
+    .detail-card p {
+      margin: 5px 0;
+      color: #716157;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 12px 20px;
+      border: 1px solid var(--wine);
+      color: var(--wine);
+      background: transparent;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 9px;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      color: var(--ivory);
+      background: var(--wine);
+    }
+
+    .dress { background: var(--ivory); }
+
+    .dress-note {
+      max-width: 450px;
+      margin: 0 auto;
+      color: #716157;
+      font: 400 17px/1.8 var(--serif);
+    }
+
+    .rsvp {
+      background: var(--wine);
+      color: var(--ivory);
+    }
+
+    .rsvp .kicker { color: #e8c8c3; }
+    .rsvp h2 { color: var(--ivory); }
+
+    .rsvp p {
+      max-width: 470px;
+      margin: 0 auto;
+      color: #f1ded7;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .rsvp .btn {
+      color: var(--ivory);
+      border-color: var(--ivory);
+    }
+
+    .rsvp .btn:hover {
+      background: var(--ivory);
+      color: var(--wine);
+    }
+
+    footer {
+      padding: 40px 20px 48px;
+      text-align: center;
+      background: #f2e8dc;
+    }
+
+    footer .signature {
+      font: 36px var(--script);
+      color: var(--wine);
+    }
+
+    footer p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .brand-signature {
+      margin: 42px auto 0;
+      padding-top: 24px;
+      max-width: 280px;
+      border-top: 1px solid rgba(121,39,45,.18);
+      color: var(--wine);
+      position: relative;
+    }
+
+    .brand-signature .brand-name {
+      display: block;
+      font: 36px/1.05 var(--script);
+      letter-spacing: .005em;
+    }
+
+    .brand-signature .brand-heart {
+      display: inline-block;
+      margin-left: 3px;
+      font: 16px var(--serif);
+      vertical-align: 8px;
+    }
+
+    .brand-signature .brand-flourish {
+      display: block;
+      width: 170px;
+      height: 13px;
+      margin: 0 auto 4px;
+    }
+
+    .brand-signature small {
+      display: block;
+      margin-top: 2px;
+      color: var(--green);
+      font: 500 8px var(--sans);
+      letter-spacing: .28em;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      section { padding: 72px 19px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .countdown { gap: 5px; }
+      .time-box { padding: 17px 2px; }
+      .time-box span {
+        font-size: 8px;
+        letter-spacing: .12em;
+      }
+      .hero { min-height: 92svh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="music-toggle" id="musicToggle" type="button"
+    aria-label="Activar música" title="Activar música">♫</button>
+
+  <audio id="weddingMusic" loop preload="none"></audio>
+
+  <header class="hero stripe-bg">
+    <div class="hero-inner">
+      <p class="eyebrow">Nuestra historia, nuestro comienzo</p>
+
+      <div class="couple-frame">
+        <img src="fotos-lucia-nico.webp"
+          alt="Collage de Lucía y Nico con cuatro fotografías en blanco y negro">
+      </div>
+
+      <p class="couple-caption">Lucía & Nico · 3 de abril de 2027</p>
+
+      <h1>Lucía</h1>
+      <div class="ampersand">&</div>
+      <h1>Nico</h1>
+
+      <p class="hero-subtitle">¡Llegó el día!</p>
+
+      <a class="scroll-cue" href="#bienvenida">
+        <span>Descubrí la invitación</span>
+        <span>⌄</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="bienvenida">
+      <div class="section-inner fade">
+        <p class="kicker">Una nueva historia comienza</p>
+        <h2>¡Nos casamos!</h2>
+
+        <p class="intro-copy">
+          Hay momentos que se vuelven inolvidables cuando los compartimos
+          con las personas que queremos. Nos encantaría que seas parte de
+          este día tan especial.
+        </p>
+
+        <div class="ornament">✧　♡　✧</div>
+
+        <p class="intro-copy" style="font-style:italic">
+          Con amor, Lucía & Nico
+        </p>
+      </div>
+    </section>
+
+    <section class="countdown-section">
+      <div class="section-inner fade">
+        <p class="kicker">La cuenta regresiva</p>
+        <h2>Falta poquito</h2>
+
+        <div class="countdown" aria-label="Cuenta regresiva">
+          <div class="time-box"><strong id="days">--</strong><span>Días</span></div>
+          <div class="time-box"><strong id="hours">--</strong><span>Horas</span></div>
+          <div class="time-box"><strong id="minutes">--</strong><span>Minutos</span></div>
+          <div class="time-box"><strong id="seconds">--</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="section-inner fade">
+        <p class="kicker">Queremos compartirlo con vos</p>
+        <h2>El gran día</h2>
+        <div class="ornament">❧</div>
+
+        <div class="detail-grid">
+          <article class="detail-card">
+            <div class="detail-icon">♡</div>
+            <h3>Ceremonia</h3>
+            <p id="ceremonyDate">Fecha a confirmar</p>
+            <p id="ceremonyTime">Horario a confirmar</p>
+            <p id="ceremonyPlace">Lugar a confirmar</p>
+            <a class="btn" id="ceremonyMap" href="#" target="_blank" rel="noopener">
+              Cómo llegar
+            </a>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-icon">✧</div>
+            <h3>Celebración</h3>
+            <p id="partyDate">Fecha a confirmar</p>
+            <p id="partyTime">Horario a confirmar</p>
+            <p id="partyPlace">Lugar a confirmar</p>
+            <a class="btn" id="partyMap" href="#" target="_blank" rel="noopener">
+              Cómo llegar
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dress">
+      <div class="section-inner fade">
+        <p class="kicker">Un detalle para tener en cuenta</p>
+        <h2>Código de vestimenta</h2>
+        <p class="dress-note" id="dressCode">Elegante</p>
+        <div class="ornament">✧</div>
+      </div>
+    </section>
+
+    <section class="rsvp">
+      <div class="section-inner fade">
+        <p class="kicker">Tu compañía es nuestro mejor regalo</p>
+        <h2>¿Nos acompañás?</h2>
+
+        <p>
+          Queremos saber si vas a compartir este día con nosotros.
+          Confirmá tu asistencia a través de WhatsApp.
+        </p>
+
+        <a class="btn" id="rsvpButton" href="#" target="_blank" rel="noopener">
+          Confirmar asistencia
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="signature">Lucía & Nico</div>
+    <p>Con amor, para siempre</p>
+
+    <div class="brand-signature" aria-label="Save the Date, invitaciones digitales">
+      <span class="brand-name">
+        Save the Date <span class="brand-heart">♡</span>
+      </span>
+
+      <svg class="brand-flourish" viewBox="0 0 170 13" aria-hidden="true">
+        <path d="M2 7 C35 7 48 7 67 7 M103 7 C122 7 135 7 168 7"
+          fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="M85 2 C79 7 82 11 85 11 C88 11 91 7 85 2Z"
+          fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="M74 3 L76 5 M94 3 L96 5"
+          fill="none" stroke="currentColor" stroke-width=".8"
+          stroke-linecap="round"/>
+      </svg>
+
+      <small>INVITACIONES DIGITALES</small>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      PERSONALIZACIÓN:
+      La fecha se escribe como YYYY-MM-DDTHH:MM:SS
+    */
+
+    const CONFIG = {
+      weddingDate: "2027-04-03T00:00:00",
+
+      ceremony: {
+        date: "3 de abril de 2027",
+        time: "Horario a confirmar",
+        place: "Hudson, Buenos Aires",
+        maps: "https://www.google.com/maps/search/?api=1&query=Hudson%2C%20Buenos%20Aires"
+      },
+
+      party: {
+        date: "3 de abril de 2027",
+        time: "Horario a confirmar",
+        place: "Hudson, Buenos Aires",
+        maps: "https://www.google.com/maps/search/?api=1&query=Hudson%2C%20Buenos%20Aires"
+      },
+
+      dressCode: "Elegante. ¡Queremos verte celebrar con nosotros!",
+
+      whatsappNumber: "5491234565857",
+
+      musicFile: "musica.mp3"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setText(id, value) {
+      if (value) $(id).textContent = value;
+    }
+
+    setText("ceremonyDate", CONFIG.ceremony.date);
+    setText("ceremonyTime", CONFIG.ceremony.time);
+    setText("ceremonyPlace", CONFIG.ceremony.place);
+
+    setText("partyDate", CONFIG.party.date);
+    setText("partyTime", CONFIG.party.time);
+    setText("partyPlace", CONFIG.party.place);
+
+    setText("dressCode", CONFIG.dressCode);
+
+    function setMapLink(id, url) {
+      const link = $(id);
+
+      if (url && url.trim()) {
+        link.href = url;
+      } else {
+        link.removeAttribute("href");
+        link.textContent = "Ubicación próximamente";
+        link.style.opacity = ".55";
+        link.style.pointerEvents = "none";
+      }
+    }
+
+    setMapLink("ceremonyMap", CONFIG.ceremony.maps);
+    setMapLink("partyMap", CONFIG.party.maps);
+
+    const phone = (CONFIG.whatsappNumber || "").replace(/\D/g, "");
+    const rsvp = $("rsvpButton");
+
+    if (phone) {
+      const message = encodeURIComponent(
+        "¡Hola, Lucía y Nico! Quiero confirmar mi asistencia a su boda. 💕"
+      );
+
+      rsvp.href = `https://wa.me/${phone}?text=${message}`;
+    } else {
+      rsvp.removeAttribute("href");
+      rsvp.textContent = "Próximamente";
+      rsvp.style.opacity = ".65";
+      rsvp.style.pointerEvents = "none";
+    }
+
+    // Música: subí musica.mp3 a la misma carpeta que index.html.
+    const audio = $("weddingMusic");
+    const musicButton = $("musicToggle");
+
+    if (CONFIG.musicFile) {
+      audio.src = CONFIG.musicFile;
+    }
+
+    musicButton.addEventListener("click", async () => {
+      if (!audio.src) return;
+
+      try {
+        if (audio.paused) {
+          await audio.play();
+          musicButton.textContent = "Ⅱ";
+          musicButton.setAttribute("aria-label", "Pausar música");
+        } else {
+          audio.pause();
+          musicButton.textContent = "♫";
+          musicButton.setAttribute("aria-label", "Activar música");
+        }
+      } catch (error) {
+        musicButton.title =
+          "No se pudo reproducir la música. Revisá el archivo musica.mp3.";
+      }
+    });
+
+    // Cuenta regresiva
+    function updateCountdown() {
+      const target = new Date(CONFIG.weddingDate).getTime();
+      const now = Date.now();
+      const distance = target - now;
+
+      if (!Number.isFinite(target)) return;
+
+      if (distance <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+          $(id).textContent = "0";
+        });
+        return;
+      }
+
+      $("days").textContent = Math.floor(distance / 86400000);
+      $("hours").textContent = Math.floor(
+        (distance % 86400000) / 3600000
+      );
+      $("minutes").textContent = Math.floor(
+        (distance % 3600000) / 60000
+      );
+      $("seconds").textContent = Math.floor(
+        (distance % 60000) / 1000
+      );
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Animaciones al desplazarse
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll(".fade").forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
