@@ -106,15 +106,15 @@ a:focus-visible {
   z-index: 1;
 }
 
-/* FOTO DE APERTURA */
+/* FOTOGRAFÍA INTEGRADA CON EL FONDO RAYADO */
 .couple-frame {
   width: min(88vw, 440px);
   margin: 0 auto 25px;
-  padding: 8px;
-  background: rgba(250,246,239,.92);
-  border: 1px solid rgba(121,39,45,.24);
-  box-shadow: 0 14px 38px rgba(70,42,32,.16);
-  transform: rotate(-.4deg);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
   overflow: hidden;
 }
 
@@ -125,7 +125,8 @@ a:focus-visible {
   max-height: 600px;
   object-fit: contain;
   object-position: center;
-  background: var(--ivory);
+  background: transparent;
+  mix-blend-mode: multiply;
 }
 
 .photo-error {
@@ -783,10 +784,7 @@ footer p {
 </footer>
 
 <script>
-/* =================================
-   CONFIGURACIÓN DE LA INVITACIÓN
-================================= */
-
+/* CONFIGURACIÓN */
 const CONFIG = {
   weddingDate: "2027-04-03T00:00:00",
 
