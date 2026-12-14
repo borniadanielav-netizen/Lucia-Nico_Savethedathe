@@ -15,7 +15,7 @@
 :root {
   --ivory: #faf6ef;
   --cream: #e8d9c6;
-  --warm-cream: #E8D9C6;
+  --warm-cream: #f0e4d3;
   --pink: #dda7a8;
   --berry: #b96f7b;
   --wine: #79272d;
@@ -44,7 +44,6 @@ body {
 button, a { font: inherit; }
 a { color: inherit; }
 
-/* FONDO RAYADO DE APERTURA */
 .stripe-bg {
   background-color: var(--ivory);
   background-image: repeating-linear-gradient(
@@ -108,14 +107,16 @@ a:focus-visible {
   z-index: 1;
 }
 
-/* FOTO DE APERTURA - FONDO CREMA LISO */
+/* FOTOGRAFÍA: CREMA CÁLIDO, SIN MARCO */
+
 .couple-frame {
   width: min(88vw, 440px);
   margin: 0 auto 25px;
   padding: 0;
   background: var(--warm-cream);
-  border: 1px solid rgba(121,39,45,.18);
-  box-shadow: 0 14px 38px rgba(70,42,32,.12);
+  border: none;
+  box-shadow: none;
+  transform: none;
   overflow: hidden;
 }
 
@@ -127,17 +128,21 @@ a:focus-visible {
   object-fit: contain;
   object-position: center;
   background: var(--warm-cream);
+  mix-blend-mode: multiply;
+  border: none;
+  box-shadow: none;
 }
 
 .photo-error {
   display: none;
   padding: 36px 16px;
   color: var(--wine);
-  font: italic 15px/1.6 var(--serif);
   background: var(--warm-cream);
+  font: italic 15px/1.6 var(--serif);
 }
 
 /* FRASE BÍBLICA */
+
 .scripture-quote {
   max-width: 460px;
   margin: 0 auto 24px;
@@ -163,6 +168,7 @@ h1 {
 }
 
 /* COPAS ANIMADAS */
+
 .toast-ornament {
   width: min(75vw, 260px);
   height: auto;
@@ -330,6 +336,7 @@ h2 {
 }
 
 /* CUENTA REGRESIVA */
+
 .countdown-section {
   background: var(--green);
   color: var(--ivory);
@@ -367,6 +374,7 @@ h2 {
 }
 
 /* DETALLES */
+
 .details { background: #f2e8dc; }
 
 .detail-grid {
@@ -421,6 +429,7 @@ h2 {
 }
 
 /* VESTIMENTA */
+
 .dress { background: var(--ivory); }
 
 .dress-note {
@@ -431,6 +440,7 @@ h2 {
 }
 
 /* CONFIRMACIÓN */
+
 .rsvp {
   background: var(--wine);
   color: var(--ivory);
@@ -458,6 +468,7 @@ h2 {
 }
 
 /* FIRMA */
+
 footer {
   padding: 40px 20px 48px;
   text-align: center;
@@ -514,6 +525,8 @@ footer p {
   letter-spacing: .28em;
 }
 
+/* ANIMACIONES DE APARICIÓN */
+
 .fade {
   opacity: 0;
   transform: translateY(22px);
@@ -535,6 +548,7 @@ footer p {
     letter-spacing: .12em;
   }
   .hero { min-height: 92svh; }
+  .couple-frame { width: min(88vw, 440px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -562,6 +576,7 @@ footer p {
       <span>Mateo 19:6</span>
     </p>
 
+    <!-- FOTOGRAFÍA CON FONDO CREMA CÁLIDO -->
     <div class="couple-frame">
       <img
         src="./apertura-lucia-nico.png.png"
@@ -582,12 +597,9 @@ footer p {
       <g class="left-flute">
         <path class="glass"
           d="M25 8 H85 L81 32 C79 45 68 52 55 55 V91 H69 V95 H41 V91 H55 V55 C42 52 31 45 29 32 Z"/>
-
         <path class="champagne"
           d="M29 26 Q55 32 81 26 L81 32 C79 45 68 52 55 55 C42 52 31 45 29 32 Z"/>
-
         <path class="glass" d="M29 26 Q55 32 81 26"/>
-
         <path class="bow"
           d="M44 69 C34 61 29 66 35 71 C39 74 44 71 48 70 C44 77 48 81 52 76 C54 73 51 70 48 70 C56 72 61 68 57 65 C53 62 49 67 48 70 M48 70 L42 80 M48 70 L55 80"/>
       </g>
@@ -595,12 +607,9 @@ footer p {
       <g class="right-flute">
         <path class="glass"
           d="M95 8 H155 L151 32 C149 45 138 52 125 55 V91 H139 V95 H111 V91 H125 V55 C112 52 101 45 99 32 Z"/>
-
         <path class="champagne"
           d="M99 26 Q125 32 151 26 L151 32 C149 45 138 52 125 55 C112 52 101 45 99 32 Z"/>
-
         <path class="glass" d="M99 26 Q125 32 151 26"/>
-
         <path class="bow"
           d="M114 69 C104 61 99 66 105 71 C109 74 114 71 118 70 C114 77 118 81 122 76 C124 73 121 70 118 70 C126 72 131 68 127 65 C123 62 119 67 118 70 M118 70 L112 80 M118 70 L125 80"/>
       </g>
@@ -612,24 +621,13 @@ footer p {
       </g>
 
       <g fill="var(--berry)">
-        <path class="float-glint"
-          d="M8 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-
-        <path class="float-glint delay-one"
-          d="M170 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-
+        <path class="float-glint" d="M8 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path class="float-glint delay-one" d="M170 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
         <circle class="float-glint delay-two" cx="13" cy="70" r="2.2"/>
         <circle class="float-glint delay-one" cx="167" cy="67" r="2"/>
-
-        <path class="float-glint delay-three"
-          d="M89 77l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/>
-
-        <path class="float-glint delay-two"
-          d="M35 10l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
-
-        <path class="float-glint delay-one"
-          d="M145 9l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
-
+        <path class="float-glint delay-three" d="M89 77l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/>
+        <path class="float-glint delay-two" d="M35 10l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+        <path class="float-glint delay-one" d="M145 9l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
         <circle class="float-glint delay-three" cx="61" cy="5" r="1.7"/>
         <circle class="float-glint delay-two" cx="119" cy="5" r="1.7"/>
       </g>
@@ -654,15 +652,12 @@ footer p {
     <div class="section-inner fade">
       <p class="kicker">Una nueva historia comienza</p>
       <h2>¡Nos casamos!</h2>
-
       <p class="intro-copy">
         Hay momentos que se vuelven inolvidables cuando los compartimos
         con las personas que queremos. Nos encantaría que seas parte de
         este día tan especial.
       </p>
-
       <div class="ornament">✧　♡　✧</div>
-
       <p class="intro-copy" style="font-style:italic">
         Con amor, Lucía & Nico
       </p>
@@ -675,25 +670,10 @@ footer p {
       <h2>Falta poquito</h2>
 
       <div class="countdown" aria-label="Cuenta regresiva">
-        <div class="time-box">
-          <strong id="days">--</strong>
-          <span>Días</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="hours">--</strong>
-          <span>Horas</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="minutes">--</strong>
-          <span>Minutos</span>
-        </div>
-
-        <div class="time-box">
-          <strong id="seconds">--</strong>
-          <span>Segundos</span>
-        </div>
+        <div class="time-box"><strong id="days">--</strong><span>Días</span></div>
+        <div class="time-box"><strong id="hours">--</strong><span>Horas</span></div>
+        <div class="time-box"><strong id="minutes">--</strong><span>Minutos</span></div>
+        <div class="time-box"><strong id="seconds">--</strong><span>Segundos</span></div>
       </div>
     </div>
   </section>
@@ -708,7 +688,6 @@ footer p {
         <article class="detail-card">
           <div class="detail-icon">♡</div>
           <h3>Nuestro día</h3>
-
           <p id="ceremonyDate">3 de abril de 2027</p>
           <p id="ceremonyTime">Horario a confirmar</p>
           <p id="ceremonyPlace">Hudson, Buenos Aires</p>
@@ -736,12 +715,10 @@ footer p {
     <div class="section-inner fade">
       <p class="kicker">Tu compañía es nuestro mejor regalo</p>
       <h2>¿Nos acompañás?</h2>
-
       <p>
         Queremos saber si vas a compartir este día con nosotros.
         Confirmá tu asistencia a través de WhatsApp.
       </p>
-
       <a class="btn" id="rsvpButton" href="#"
         target="_blank" rel="noopener">
         Confirmar asistencia
@@ -765,10 +742,8 @@ footer p {
     <svg class="brand-flourish" viewBox="0 0 170 13" aria-hidden="true">
       <path d="M2 7 C35 7 48 7 67 7 M103 7 C122 7 135 7 168 7"
         fill="none" stroke="currentColor" stroke-width=".8"/>
-
       <path d="M85 2 C79 7 82 11 85 11 C88 11 91 7 85 2Z"
         fill="none" stroke="currentColor" stroke-width=".8"/>
-
       <path d="M74 3 L76 5 M94 3 L96 5"
         fill="none" stroke="currentColor" stroke-width=".8"
         stroke-linecap="round"/>
@@ -779,7 +754,8 @@ footer p {
 </footer>
 
 <script>
-/* CONFIGURACIÓN */
+/* CONFIGURACIÓN DE LA INVITACIÓN */
+
 const CONFIG = {
   weddingDate: "2027-04-03T00:00:00",
 
@@ -809,6 +785,7 @@ setText("ceremonyPlace", CONFIG.ceremony.place);
 setText("dressCode", CONFIG.dressCode);
 
 /* UBICACIÓN */
+
 const mapLink = $("ceremonyMap");
 
 if (CONFIG.ceremony.maps) {
@@ -817,7 +794,8 @@ if (CONFIG.ceremony.maps) {
   mapLink.removeAttribute("href");
 }
 
-/* WHATSAPP */
+/* CONFIRMACIÓN POR WHATSAPP */
+
 const phone = (CONFIG.whatsappNumber || "").replace(/\D/g, "");
 const rsvp = $("rsvpButton");
 
@@ -835,6 +813,7 @@ if (phone) {
 }
 
 /* MÚSICA */
+
 const audio = $("weddingMusic");
 const musicButton = $("musicToggle");
 
@@ -862,6 +841,7 @@ musicButton.addEventListener("click", async () => {
 });
 
 /* CUENTA REGRESIVA */
+
 function updateCountdown() {
   const target = new Date(CONFIG.weddingDate).getTime();
   const now = Date.now();
@@ -877,24 +857,16 @@ function updateCountdown() {
   }
 
   $("days").textContent = Math.floor(distance / 86400000);
-
-  $("hours").textContent = Math.floor(
-    (distance % 86400000) / 3600000
-  );
-
-  $("minutes").textContent = Math.floor(
-    (distance % 3600000) / 60000
-  );
-
-  $("seconds").textContent = Math.floor(
-    (distance % 60000) / 1000
-  );
+  $("hours").textContent = Math.floor((distance % 86400000) / 3600000);
+  $("minutes").textContent = Math.floor((distance % 3600000) / 60000);
+  $("seconds").textContent = Math.floor((distance % 60000) / 1000);
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ANIMACIONES */
+/* ANIMACIONES AL DESPLAZARSE */
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
