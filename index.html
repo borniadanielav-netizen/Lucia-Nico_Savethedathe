@@ -54,6 +54,7 @@ a { color: inherit; }
   );
 }
 
+/* MÚSICA */
 .music-toggle {
   position: fixed;
   z-index: 20;
@@ -77,52 +78,104 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+/* =====================================
+   APERTURA / PORTADA
+===================================== */
+
 .hero {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 72px 22px 54px;
+  padding: 58px 22px 45px;
   position: relative;
   overflow: hidden;
   text-align: center;
+  isolation: isolate;
 }
 
-.hero:before, .hero:after {
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
-  width: 240px;
-  height: 240px;
-  border: 1px solid rgba(121,39,45,.15);
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(121,39,45,.16);
   border-radius: 50%;
   pointer-events: none;
+  z-index: -1;
 }
 
-.hero:before { top: -145px; left: -110px; }
-.hero:after { bottom: -150px; right: -100px; }
+.hero::before {
+  top: -165px;
+  left: -130px;
+}
+
+.hero::after {
+  bottom: -170px;
+  right: -120px;
+}
 
 .hero-inner {
   width: min(100%, 620px);
   position: relative;
   z-index: 1;
+  animation: hero-appear 1.3s ease both;
 }
 
-/* FOTOGRAFÍA INTEGRADA CON EL FONDO RAYADO */
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-topline {
+  margin: 0 0 15px;
+  color: var(--wine);
+  font: 400 9px var(--sans);
+  letter-spacing: .35em;
+  text-transform: uppercase;
+}
+
+.scripture-quote {
+  max-width: 460px;
+  margin: 0 auto 23px;
+  color: var(--wine);
+  font: 400 clamp(1.45rem, 4.5vw, 2rem)/1.35 var(--script);
+  letter-spacing: .01em;
+}
+
+.scripture-quote span {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font: 400 9px var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+/* FOTOGRAFÍA */
 .couple-frame {
-  width: min(88vw, 440px);
-  margin: 0 auto 25px;
+  width: min(86vw, 420px);
+  margin: 0 auto 19px;
   padding: 0;
   background: transparent;
   border: none;
   box-shadow: none;
-  transform: none;
   overflow: hidden;
+  position: relative;
+  animation: photo-appear 1.5s .2s both;
 }
 
 .couple-frame img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 600px;
+  max-height: 540px;
   object-fit: contain;
   object-position: center;
   background: transparent;
@@ -131,42 +184,61 @@ a:focus-visible {
 
 .photo-error {
   display: none;
-  padding: 36px 16px;
+  padding: 30px 16px;
   color: var(--wine);
-  font: italic 15px/1.6 var(--serif);
+  font: italic 14px/1.6 var(--serif);
 }
 
-/* FRASE BÍBLICA */
-.scripture-quote {
-  max-width: 460px;
-  margin: 0 auto 24px;
-  color: var(--wine);
-  font: 400 clamp(1.35rem, 4.5vw, 1.9rem)/1.35 var(--script);
-  letter-spacing: .01em;
+@keyframes photo-appear {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.scripture-quote span {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font: 400 10px var(--sans);
-  letter-spacing: .2em;
-  text-transform: uppercase;
+.hero-divider {
+  width: 95px;
+  height: 1px;
+  background: rgba(121,39,45,.32);
+  margin: 18px auto;
 }
 
-h1 {
+/* NOMBRES */
+.hero-names {
+  margin: 10px 0;
+}
+
+.hero-names h1 {
   margin: 0;
-  font: 400 clamp(4rem, 13vw, 7.5rem)/.92 var(--script);
   color: var(--wine);
+  font: 400 clamp(4rem, 13vw, 7rem)/.88 var(--script);
   letter-spacing: .005em;
+}
+
+.ampersand {
+  font: italic 400 27px var(--serif);
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.hero-subtitle {
+  margin: 17px 0 23px;
+  color: var(--wine);
+  font: italic 14px var(--serif);
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
 /* COPAS ANIMADAS */
 .toast-ornament {
-  width: min(75vw, 260px);
+  width: min(75vw, 235px);
   height: auto;
   display: block;
-  margin: 2px auto 12px;
+  margin: 8px auto 8px;
   color: var(--wine);
   overflow: visible;
 }
@@ -259,39 +331,74 @@ h1 {
   to { opacity: 1; transform: scale(1.12); }
 }
 
-.ampersand {
-  font: italic 400 27px var(--serif);
-  color: var(--green);
-  margin: 8px 0;
+/* DETALLES DECORATIVOS */
+.hero-leaf {
+  position: absolute;
+  color: rgba(121,39,45,.5);
+  font: 25px var(--serif);
+  pointer-events: none;
 }
 
-.hero-subtitle {
-  margin: 24px 0 30px;
-  font: italic 15px var(--serif);
-  letter-spacing: .18em;
-  text-transform: uppercase;
+.hero-leaf.one {
+  top: 15%;
+  left: 8%;
+  animation: float-leaf 4s ease-in-out infinite;
 }
 
-.scroll-cue {
+.hero-leaf.two {
+  bottom: 17%;
+  right: 8%;
+  animation: float-leaf 5s ease-in-out infinite reverse;
+}
+
+@keyframes float-leaf {
+  50% { transform: translateY(-9px) rotate(8deg); }
+}
+
+/* BOTÓN ABRIR */
+.open-invitation {
   display: inline-flex;
-  flex-direction: column;
-  gap: 12px;
   align-items: center;
-  text-decoration: none;
+  justify-content: center;
+  gap: 12px;
+  min-width: 195px;
+  margin: 4px auto 0;
+  padding: 14px 24px;
+  border: 1px solid rgba(121,39,45,.65);
   color: var(--wine);
+  background: rgba(250,246,239,.76);
+  text-decoration: none;
+  font: 500 9px var(--sans);
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  transition: .35s ease;
+}
+
+.open-invitation:hover {
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.open-invitation span {
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+
+.open-invitation:hover span {
+  transform: translateX(4px);
+}
+
+.hero-bottom {
+  margin: 17px 0 0;
+  color: var(--muted);
   font-size: 9px;
-  letter-spacing: .28em;
+  letter-spacing: .24em;
   text-transform: uppercase;
 }
 
-.scroll-cue span:last-child {
-  font-size: 23px;
-  animation: bob 1.8s ease-in-out infinite;
-}
-
-@keyframes bob {
-  50% { transform: translateY(6px); }
-}
+/* =====================================
+   SECCIONES GENERALES
+===================================== */
 
 section { padding: 92px 22px; }
 
@@ -513,6 +620,7 @@ footer p {
   letter-spacing: .28em;
 }
 
+/* ANIMACIONES DE APARICIÓN */
 .fade {
   opacity: 0;
   transform: translateY(22px);
@@ -524,18 +632,34 @@ footer p {
   transform: translateY(0);
 }
 
+/* RESPONSIVE */
 @media (max-width: 560px) {
   section { padding: 72px 19px; }
+
+  .hero {
+    min-height: 100svh;
+    padding: 48px 17px 35px;
+  }
+
+  .couple-frame {
+    width: min(88vw, 370px);
+  }
+
+  .hero-leaf.one { left: 3%; }
+  .hero-leaf.two { right: 3%; }
+
   .detail-grid { grid-template-columns: 1fr; }
+
   .countdown { gap: 5px; }
   .time-box { padding: 17px 2px; }
+
   .time-box span {
     font-size: 8px;
     letter-spacing: .12em;
   }
-  .hero { min-height: 92svh; }
 }
 
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -548,13 +672,24 @@ footer p {
 
 <body>
 
+<!-- BOTÓN DE MÚSICA -->
 <button class="music-toggle" id="musicToggle" type="button"
   aria-label="Activar música" title="Activar música">♫</button>
 
 <audio id="weddingMusic" loop preload="none"></audio>
 
-<header class="hero stripe-bg">
+<!-- =====================================
+     PORTADA / APERTURA
+===================================== -->
+
+<header class="hero stripe-bg" id="portada">
+
+  <span class="hero-leaf one">✧</span>
+  <span class="hero-leaf two">♡</span>
+
   <div class="hero-inner">
+
+    <p class="hero-topline">Con la bendición de Dios</p>
 
     <p class="scripture-quote">
       “Lo que Dios ha unido, que no lo separe el hombre”
@@ -573,10 +708,20 @@ footer p {
       </p>
     </div>
 
+    <div class="hero-divider"></div>
+
+    <div class="hero-names">
+      <h1>Lucía</h1>
+      <div class="ampersand">&</div>
+      <h1>Nico</h1>
+    </div>
+
+    <p class="hero-subtitle">¡Llegó el día!</p>
+
     <!-- COPAS DE CHAMPAGNE ANIMADAS -->
     <svg class="toast-ornament" viewBox="0 0 180 112"
       role="img"
-      aria-label="Dos copas de champagne que chocan al brindar, rodeadas de destellos">
+      aria-label="Dos copas de champagne que brindan">
 
       <g class="left-flute">
         <path class="glass"
@@ -634,16 +779,14 @@ footer p {
       </g>
     </svg>
 
-    <h1>Lucía</h1>
-    <div class="ampersand">&</div>
-    <h1>Nico</h1>
-
-    <p class="hero-subtitle">¡Llegó el día!</p>
-
-    <a class="scroll-cue" href="#bienvenida">
-      <span>Descubrí la invitación</span>
-      <span>⌄</span>
+    <a class="open-invitation" href="#bienvenida" id="openInvitation">
+      Abrir invitación <span>♡</span>
     </a>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-bottom">Una historia · Un amor · Para siempre</p>
+
   </div>
 </header>
 
@@ -784,7 +927,10 @@ footer p {
 </footer>
 
 <script>
-/* CONFIGURACIÓN */
+/* =====================================
+   CONFIGURACIÓN
+===================================== */
+
 const CONFIG = {
   weddingDate: "2027-04-03T00:00:00",
 
