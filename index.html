@@ -28,6 +28,7 @@
 }
 
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -105,10 +106,9 @@ a:focus-visible {
   z-index: 1;
 }
 
-/* FOTO */
+/* FOTO DE APERTURA */
 .couple-frame {
   width: min(88vw, 440px);
-  min-height: 180px;
   margin: 0 auto 25px;
   padding: 8px;
   background: rgba(250,246,239,.92);
@@ -160,9 +160,9 @@ h1 {
   letter-spacing: .005em;
 }
 
-/* COPAS DE CHAMPAGNE */
+/* COPAS ANIMADAS */
 .toast-ornament {
-  width: min(65vw, 210px);
+  width: min(75vw, 260px);
   height: auto;
   display: block;
   margin: 2px auto 12px;
@@ -562,22 +562,21 @@ footer p {
 
     <div class="couple-frame">
       <img
-        src="./Collage%20rom%C3%A1ntico%20de%20recuerdos%20vintage.png"
-        alt="Collage romántico de Lucía y Nico"
+        src="./apertura-lucia-nico.png.png"
+        alt="Apertura de Lucía y Nico"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
       <p class="photo-error">
-        No se pudo cargar la foto. Revisá que el archivo esté en la misma
-        carpeta que index.html y que el nombre coincida exactamente.
+        No se pudo cargar la imagen. Revisá que el archivo
+        apertura-lucia-nico.png.png esté en la misma carpeta que index.html.
       </p>
     </div>
 
-    <!-- Copas de champagne animadas -->
+    <!-- COPAS DE CHAMPAGNE ANIMADAS -->
     <svg class="toast-ornament" viewBox="0 0 180 112"
       role="img"
-      aria-label="Dos copas delicadas de champagne que chocan al brindar, rodeadas de destellos">
+      aria-label="Dos copas de champagne que chocan al brindar, rodeadas de destellos">
 
-      <!-- Copa izquierda -->
       <g class="left-flute">
         <path class="glass"
           d="M25 8 H85 L81 32 C79 45 68 52 55 55 V91 H69 V95 H41 V91 H55 V55 C42 52 31 45 29 32 Z"/>
@@ -591,7 +590,6 @@ footer p {
           d="M44 69 C34 61 29 66 35 71 C39 74 44 71 48 70 C44 77 48 81 52 76 C54 73 51 70 48 70 C56 72 61 68 57 65 C53 62 49 67 48 70 M48 70 L42 80 M48 70 L55 80"/>
       </g>
 
-      <!-- Copa derecha -->
       <g class="right-flute">
         <path class="glass"
           d="M95 8 H155 L151 32 C149 45 138 52 125 55 V91 H139 V95 H111 V91 H125 V55 C112 52 101 45 99 32 Z"/>
@@ -605,14 +603,12 @@ footer p {
           d="M114 69 C104 61 99 66 105 71 C109 74 114 71 118 70 C114 77 118 81 122 76 C124 73 121 70 118 70 C126 72 131 68 127 65 C123 62 119 67 118 70 M118 70 L112 80 M118 70 L125 80"/>
       </g>
 
-      <!-- Destellos principales -->
       <g class="sparkles" fill="var(--berry)">
         <path d="M89 1 L92 9 L100 12 L92 15 L89 23 L86 15 L78 12 L86 9 Z"/>
         <path d="M17 30 L19 35 L24 37 L19 39 L17 44 L15 39 L10 37 L15 35 Z"/>
         <path d="M163 27 L165 32 L170 34 L165 36 L163 41 L161 36 L156 34 L161 32 Z"/>
       </g>
 
-      <!-- Destellos pequeños flotando -->
       <g fill="var(--berry)">
         <path class="float-glint"
           d="M8 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
@@ -652,6 +648,7 @@ footer p {
 
 <main>
 
+  <!-- BIENVENIDA -->
   <section id="bienvenida">
     <div class="section-inner fade">
       <p class="kicker">Una nueva historia comienza</p>
@@ -671,6 +668,7 @@ footer p {
     </div>
   </section>
 
+  <!-- CUENTA REGRESIVA -->
   <section class="countdown-section">
     <div class="section-inner fade">
       <p class="kicker">La cuenta regresiva</p>
@@ -678,21 +676,29 @@ footer p {
 
       <div class="countdown" aria-label="Cuenta regresiva">
         <div class="time-box">
-          <strong id="days">--</strong><span>Días</span>
+          <strong id="days">--</strong>
+          <span>Días</span>
         </div>
+
         <div class="time-box">
-          <strong id="hours">--</strong><span>Horas</span>
+          <strong id="hours">--</strong>
+          <span>Horas</span>
         </div>
+
         <div class="time-box">
-          <strong id="minutes">--</strong><span>Minutos</span>
+          <strong id="minutes">--</strong>
+          <span>Minutos</span>
         </div>
+
         <div class="time-box">
-          <strong id="seconds">--</strong><span>Segundos</span>
+          <strong id="seconds">--</strong>
+          <span>Segundos</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- DETALLES DEL EVENTO -->
   <section class="details">
     <div class="section-inner fade">
       <p class="kicker">Queremos compartirlo con vos</p>
@@ -703,6 +709,7 @@ footer p {
         <article class="detail-card">
           <div class="detail-icon">♡</div>
           <h3>Nuestro día</h3>
+
           <p id="ceremonyDate">3 de abril de 2027</p>
           <p id="ceremonyTime">Horario a confirmar</p>
           <p id="ceremonyPlace">Hudson, Buenos Aires</p>
@@ -717,6 +724,7 @@ footer p {
     </div>
   </section>
 
+  <!-- CÓDIGO DE VESTIMENTA -->
   <section class="dress">
     <div class="section-inner fade">
       <p class="kicker">Un detalle para tener en cuenta</p>
@@ -726,6 +734,7 @@ footer p {
     </div>
   </section>
 
+  <!-- CONFIRMACIÓN -->
   <section class="rsvp">
     <div class="section-inner fade">
       <p class="kicker">Tu compañía es nuestro mejor regalo</p>
@@ -745,6 +754,7 @@ footer p {
 
 </main>
 
+<!-- PIE DE PÁGINA -->
 <footer>
   <div class="signature">Lucía & Nico</div>
   <p>Con amor, para siempre</p>
@@ -773,6 +783,10 @@ footer p {
 </footer>
 
 <script>
+/* =================================
+   CONFIGURACIÓN DE LA INVITACIÓN
+================================= */
+
 const CONFIG = {
   weddingDate: "2027-04-03T00:00:00",
 
@@ -801,7 +815,7 @@ setText("ceremonyTime", CONFIG.ceremony.time);
 setText("ceremonyPlace", CONFIG.ceremony.place);
 setText("dressCode", CONFIG.dressCode);
 
-// Ubicación
+/* UBICACIÓN */
 const mapLink = $("ceremonyMap");
 
 if (CONFIG.ceremony.maps) {
@@ -810,7 +824,7 @@ if (CONFIG.ceremony.maps) {
   mapLink.removeAttribute("href");
 }
 
-// Confirmación por WhatsApp
+/* CONFIRMACIÓN POR WHATSAPP */
 const phone = (CONFIG.whatsappNumber || "").replace(/\D/g, "");
 const rsvp = $("rsvpButton");
 
@@ -827,7 +841,7 @@ if (phone) {
   rsvp.style.pointerEvents = "none";
 }
 
-// Música
+/* MÚSICA */
 const audio = $("weddingMusic");
 const musicButton = $("musicToggle");
 
@@ -854,7 +868,7 @@ musicButton.addEventListener("click", async () => {
   }
 });
 
-// Cuenta regresiva
+/* CUENTA REGRESIVA */
 function updateCountdown() {
   const target = new Date(CONFIG.weddingDate).getTime();
   const now = Date.now();
@@ -887,7 +901,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Animaciones al desplazarse
+/* ANIMACIONES AL DESPLAZARSE */
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
